@@ -1,562 +1,382 @@
 
+// ==========================================
+// 67QUESTION - MATHEMATICS QUESTION BANK
+// 40 soal matematika berbasis gambar
+// ==========================================
+
+// Membuat gambar SVG langsung di dalam JavaScript.
+// Tidak membutuhkan file gambar lokal atau URL eksternal.
+function mathImage(lines, options = {}) {
+  const width = 800;
+  const height = 300;
+
+  const fontSize = options.fontSize || 48;
+  const startY = lines.length === 1
+    ? 165
+    : 105;
+
+  const lineHeight = options.lineHeight || 65;
+
+  const content = lines.map((line, index) => {
+    return `
+      <text
+        x="400"
+        y="${startY + index * lineHeight}"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-family="Arial, sans-serif"
+        font-size="${fontSize}"
+        font-weight="600"
+        fill="#172033"
+      >${line}</text>
+    `;
+  }).join("");
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="${width}"
+         height="${height}"
+         viewBox="0 0 ${width} ${height}">
+      <rect width="800" height="300" rx="20" fill="#ffffff"/>
+      <rect x="12" y="12" width="776" height="276"
+            rx="14" fill="none" stroke="#dce3ed" stroke-width="3"/>
+      ${content}
+    </svg>
+  `;
+
+  return "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(svg);
+}
+
 const QUESTIONS = [
-  // 1
+
+  // ==========================================
+  // ALJABAR
+  // ==========================================
+
   {
-    text: "Perhatikan gambar rangkaian berikut. Komponen utama yang berfungsi sebagai pengendali mikrokontroler adalah...",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Resistor",
-      "Kapasitor",
-      "Mikrokontroler",
-      "Dioda",
-      "Transformator"
-    ],
+    text: "Perhatikan gambar berikut. Tentukan nilai x!",
+    image: mathImage(["3x + 7 = 22"]),
+    options: ["3", "4", "5", "6", "7"],
     answer_index: 2
   },
 
-  // 2
   {
-    text: "Apa fungsi utama dari PLC (Programmable Logic Controller) dalam sistem industri?",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Mengolah makanan",
-      "Mengendalikan proses otomatis",
-      "Menghasilkan energi listrik",
-      "Mendinginkan mesin",
-      "Menyimpan bahan bakar"
-    ],
-    answer_index: 1
-  },
-
-  // 3
-  {
-    text: "Satuan hambatan listrik adalah...",
-    image: null,
-    options: [
-      "Volt",
-      "Ampere",
-      "Watt",
-      "Ohm",
-      "Joule"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah nilai x?",
+    image: mathImage(["2(x - 3) = 14"]),
+    options: ["7", "8", "9", "10", "11"],
     answer_index: 3
   },
 
-  // 4
   {
-    text: "Komponen pada gambar digunakan untuk mengukur besaran listrik. Nama alat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Termometer",
-      "Multimeter",
-      "Barometer",
-      "Tachometer",
-      "Higrometer"
-    ],
-    answer_index: 1
-  },
-
-  // 5
-  {
-    text: "Jika tegangan 12 V diberikan pada hambatan 4 Ω, berapakah arus yang mengalir?",
-    image: null,
-    options: [
-      "2 A",
-      "3 A",
-      "4 A",
-      "6 A",
-      "8 A"
-    ],
-    answer_index: 1
-  },
-
-  // 6
-  {
-    text: "Benda pada gambar merupakan salah satu jenis sensor yang digunakan untuk mendeteksi keberadaan objek tanpa menyentuhnya. Sensor tersebut disebut...",
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Sensor induktif",
-      "Sensor suhu",
-      "Sensor tekanan",
-      "Sensor suara",
-      "Sensor kelembapan"
-    ],
-    answer_index: 0
-  },
-
-  // 7
-  {
-    text: "Apa fungsi kontaktor dalam rangkaian kontrol motor listrik?",
-    image: null,
-    options: [
-      "Mengukur suhu motor",
-      "Menghubungkan dan memutus rangkaian daya",
-      "Mengubah AC menjadi DC",
-      "Menyimpan energi listrik",
-      "Mengatur tekanan udara"
-    ],
-    answer_index: 1
-  },
-
-  // 8
-  {
-    text: "Gambar berikut menunjukkan perangkat yang mengubah energi listrik menjadi energi gerak. Perangkat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1565608438257-fac3c27beb36?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Generator",
-      "Transformator",
-      "Motor listrik",
-      "Resistor",
-      "Relay"
-    ],
+    text: "Perhatikan gambar berikut. Tentukan hasilnya!",
+    image: mathImage(["(2x + 3) + (x - 5) = 16"]),
+    options: ["4", "5", "6", "7", "8"],
     answer_index: 2
   },
 
-  // 9
   {
-    text: "Bilangan biner 1100 jika dikonversi ke desimal bernilai...",
-    image: null,
-    options: [
-      "10",
-      "11",
-      "12",
-      "13",
-      "14"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah hasil dari x?",
+    image: mathImage(["x² - 5x + 6 = 0"]),
+    options: ["1 dan 6", "2 dan 3", "3 dan 4", "1 dan 5", "2 dan 4"],
+    answer_index: 1
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan nilai x!",
+    image: mathImage(["|x - 4| = 3"]),
+    options: ["1 dan 7", "2 dan 6", "3 dan 5", "4 dan 7", "1 dan 5"],
+    answer_index: 0
+  },
+
+  // ==========================================
+  // GEOMETRI
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah besar sudut x?",
+    image: mathImage(["50°  +  60°  +  x  =  180°"]),
+    options: ["50°", "60°", "70°", "80°", "90°"],
     answer_index: 2
   },
 
-  // 10
   {
-    text: "Komponen pada gambar memiliki tiga terminal utama: Gate, Drain, dan Source. Komponen tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "MOSFET",
-      "Kapasitor",
-      "Induktor",
-      "Transformator",
-      "Sekring"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Berapakah luas bangun tersebut?",
+    image: mathImage([
+      "       12 cm",
+      "  ┌────────────┐",
+      "5 cm          │",
+      "  └────────────┘"
+    ], { fontSize: 36, lineHeight: 55 }),
+    options: ["50 cm²", "55 cm²", "60 cm²", "65 cm²", "70 cm²"],
+    answer_index: 2
   },
 
-  // 11
   {
-    text: "Apa kepanjangan dari HMI dalam sistem otomasi industri?",
-    image: null,
-    options: [
-      "Human Machine Interface",
-      "High Motor Installation",
-      "Hardware Machine Integration",
-      "Human Module Input",
-      "High Management Interface"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Berapakah keliling persegi tersebut?",
+    image: mathImage(["s = 7 cm", "K = 4 × s"], { fontSize: 48 }),
+    options: ["21 cm", "24 cm", "28 cm", "32 cm", "35 cm"],
+    answer_index: 2
   },
 
-  // 12
   {
-    text: "Perangkat pada gambar digunakan untuk mengatur kecepatan motor AC. Nama perangkat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Inverter / VFD",
-      "Termostat",
-      "Rectifier",
-      "Fuse",
-      "Push button"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Tentukan keliling lingkaran!",
+    image: mathImage(["r = 7 cm", "π = 22/7", "K = 2 × π × r"], { fontSize: 42 }),
+    options: ["22 cm", "33 cm", "44 cm", "55 cm", "66 cm"],
+    answer_index: 2
   },
 
-  // 13
   {
-    text: "Sebuah lampu memiliki daya 60 watt dan menyala selama 5 jam. Energi listrik yang digunakan adalah...",
-    image: null,
-    options: [
-      "100 Wh",
-      "200 Wh",
-      "250 Wh",
-      "300 Wh",
-      "350 Wh"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah luas lingkaran?",
+    image: mathImage(["r = 7 cm", "π = 22/7", "L = π × r²"], { fontSize: 42 }),
+    options: ["144 cm²", "154 cm²", "164 cm²", "174 cm²", "184 cm²"],
+    answer_index: 1
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah panjang sisi miring segitiga?",
+    image: mathImage(["a = 6 cm", "b = 8 cm", "c = ?"], { fontSize: 48 }),
+    options: ["8 cm", "9 cm", "10 cm", "11 cm", "12 cm"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah volume kubus?",
+    image: mathImage(["s = 4 cm", "V = s³"], { fontSize: 48 }),
+    options: ["16 cm³", "32 cm³", "48 cm³", "64 cm³", "80 cm³"],
     answer_index: 3
   },
 
-  // 14
   {
-    text: "Gambar berikut memperlihatkan sistem yang menggunakan udara bertekanan untuk menghasilkan gerakan. Sistem ini disebut...",
-    image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Hidrolik",
-      "Pneumatik",
-      "Elektronik",
-      "Mekatronika",
-      "Termal"
-    ],
-    answer_index: 1
-  },
-
-  // 15
-  {
-    text: "Pada rangkaian listrik seri, jika salah satu lampu terputus, maka...",
-    image: null,
-    options: [
-      "Lampu lainnya tetap menyala normal",
-      "Semua lampu akan padam",
-      "Tegangan menjadi nol di sumber",
-      "Arus menjadi semakin besar",
-      "Hambatan total menjadi nol"
-    ],
-    answer_index: 1
-  },
-
-  // 16
-  {
-    text: "Perangkat pada gambar merupakan alat untuk mengukur suhu tanpa kontak langsung. Alat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Amperemeter",
-      "Termometer inframerah",
-      "Voltmeter",
-      "Manometer",
-      "Lux meter"
-    ],
-    answer_index: 1
-  },
-
-  // 17
-  {
-    text: "Hasil dari 15 × 8 − 20 adalah...",
-    image: null,
-    options: [
-      "80",
-      "90",
-      "100",
-      "110",
-      "120"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah volume balok?",
+    image: mathImage(["p = 8 cm", "l = 4 cm", "t = 3 cm"], { fontSize: 42 }),
+    options: ["72 cm³", "84 cm³", "96 cm³", "108 cm³", "120 cm³"],
     answer_index: 2
   },
 
-  // 18
+  // ==========================================
+  // PECAHAN DAN BILANGAN
+  // ==========================================
+
   {
-    text: "Gambar tersebut menunjukkan panel surya. Energi yang diubah panel surya menjadi energi listrik berasal dari...",
-    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Angin",
-      "Air",
-      "Matahari",
-      "Batu bara",
-      "Panas bumi"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah hasil operasi pecahan tersebut?",
+    image: mathImage(["3/4  +  1/8  =  ?"]),
+    options: ["5/8", "6/8", "7/8", "8/8", "9/8"],
     answer_index: 2
   },
 
-  // 19
   {
-    text: "Apa fungsi utama transformator?",
-    image: null,
-    options: [
-      "Mengubah frekuensi listrik",
-      "Menaikkan atau menurunkan tegangan AC",
-      "Mengubah energi listrik menjadi cahaya",
-      "Mengukur arus listrik",
-      "Menyimpan muatan listrik"
-    ],
-    answer_index: 1
-  },
-
-  // 20
-  {
-    text: "Perangkat pada gambar merupakan komponen pengaman yang akan memutus aliran listrik ketika terjadi arus berlebih. Komponen tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "MCB",
-      "Kapasitor",
-      "Relay waktu",
-      "Potensiometer",
-      "Dioda"
-    ],
-    answer_index: 0
-  },
-
-  // 21
-  {
-    text: "Nilai akar kuadrat dari 196 adalah...",
-    image: null,
-    options: [
-      "12",
-      "13",
-      "14",
-      "15",
-      "16"
-    ],
+    text: "Perhatikan gambar berikut. Tentukan hasilnya!",
+    image: mathImage(["5/6  -  1/3  =  ?"]),
+    options: ["1/6", "1/3", "1/2", "2/3", "5/6"],
     answer_index: 2
   },
 
-  // 22
   {
-    text: "Gambar berikut menunjukkan sebuah robot yang digunakan dalam lingkungan industri. Salah satu kegunaan robot industri adalah...",
-    image: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Menggantikan seluruh jaringan listrik",
-      "Melakukan pekerjaan otomatis dan berulang",
-      "Menghasilkan bahan bakar",
-      "Mengatur cuaca",
-      "Mengubah gelombang radio menjadi suara"
-    ],
-    answer_index: 1
-  },
-
-  // 23
-  {
-    text: "Dalam sistem kontrol, sensor berfungsi sebagai...",
-    image: null,
-    options: [
-      "Pemberi informasi kondisi suatu objek atau proses",
-      "Sumber utama energi listrik",
-      "Pengganti semua aktuator",
-      "Penyimpan program PLC",
-      "Pengaman mekanis saja"
-    ],
-    answer_index: 0
-  },
-
-  // 24
-  {
-    text: "Perangkat pada gambar digunakan untuk menghubungkan komputer dengan jaringan kabel. Perangkat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Router atau perangkat jaringan",
-      "Motor servo",
-      "Kontaktor",
-      "Transformator",
-      "Kompresor"
-    ],
-    answer_index: 0
-  },
-
-  // 25
-  {
-    text: "Apa fungsi utama relay dalam rangkaian kontrol?",
-    image: null,
-    options: [
-      "Mengukur kecepatan",
-      "Mengendalikan kontak menggunakan elektromagnet",
-      "Mengubah tekanan udara",
-      "Menghasilkan energi mekanik",
-      "Menyaring air"
-    ],
-    answer_index: 1
-  },
-
-  // 26
-  {
-    text: "Gambar berikut memperlihatkan sebuah komponen yang memiliki banyak pin dan digunakan pada rangkaian elektronik. Komponen tersebut kemungkinan merupakan...",
-    image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Integrated Circuit (IC)",
-      "Sekring",
-      "Saklar tunggal",
-      "Lampu pijar",
-      "Baterai"
-    ],
-    answer_index: 0
-  },
-
-  // 27
-  {
-    text: "Satuan frekuensi dalam Sistem Internasional adalah...",
-    image: null,
-    options: [
-      "Newton",
-      "Hertz",
-      "Pascal",
-      "Watt",
-      "Coulomb"
-    ],
-    answer_index: 1
-  },
-
-  // 28
-  {
-    text: "Gambar berikut menunjukkan sebuah turbin angin. Energi utama yang dimanfaatkan alat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Energi angin",
-      "Energi nuklir",
-      "Energi kimia",
-      "Energi suara",
-      "Energi magnet"
-    ],
-    answer_index: 0
-  },
-
-  // 29
-  {
-    text: "Jika sebuah motor berputar 1.500 RPM, maka RPM merupakan satuan untuk menyatakan...",
-    image: null,
-    options: [
-      "Tegangan",
-      "Arus",
-      "Kecepatan putaran",
-      "Daya",
-      "Hambatan"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah hasilnya?",
+    image: mathImage(["2³  ×  2²  =  ?"]),
+    options: ["16", "24", "32", "48", "64"],
     answer_index: 2
   },
 
-  // 30
   {
-    text: "Perangkat pada gambar merupakan alat yang digunakan untuk mengukur tekanan fluida. Alat tersebut disebut...",
-    image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Manometer",
-      "Voltmeter",
-      "Lux meter",
-      "Ohmmeter",
-      "Termometer"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Tentukan nilai akar tersebut!",
+    image: mathImage(["√225 = ?"]),
+    options: ["12", "13", "14", "15", "16"],
+    answer_index: 3
   },
 
-  // 31
   {
-    text: "Apa kepanjangan dari CPU?",
-    image: null,
-    options: [
-      "Central Processing Unit",
-      "Computer Personal Utility",
-      "Central Program User",
-      "Control Processing Utility",
-      "Computer Power Unit"
-    ],
-    answer_index: 0
-  },
-
-  // 32
-  {
-    text: "Gambar berikut memperlihatkan komponen untuk menyimpan energi listrik sementara dalam medan listrik. Komponen tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1592664474505-51c549ad15c5?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Resistor",
-      "Kapasitor",
-      "Transistor",
-      "Dioda",
-      "Induktor"
-    ],
-    answer_index: 1
-  },
-
-  // 33
-  {
-    text: "Dalam pemrograman PLC, ladder diagram memiliki bentuk dasar yang menyerupai...",
-    image: null,
-    options: [
-      "Tangga",
-      "Lingkaran",
-      "Peta",
-      "Grafik batang",
-      "Pohon"
-    ],
-    answer_index: 0
-  },
-
-  // 34
-  {
-    text: "Gambar berikut menunjukkan sebuah papan rangkaian mikrokontroler yang populer untuk pembelajaran elektronika. Papan tersebut dikenal sebagai...",
-    image: "https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Arduino",
-      "Router",
-      "Hard disk",
-      "Power supply",
-      "Monitor"
-    ],
-    answer_index: 0
-  },
-
-  // 35
-  {
-    text: "Sebuah benda bergerak sejauh 120 meter dalam waktu 20 detik. Kecepatan rata-ratanya adalah...",
-    image: null,
-    options: [
-      "4 m/s",
-      "5 m/s",
-      "6 m/s",
-      "8 m/s",
-      "10 m/s"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah hasilnya?",
+    image: mathImage(["(18 + 12) ÷ 5 × 3"]),
+    options: ["12", "15", "18", "20", "24"],
     answer_index: 2
   },
 
-  // 36
-  {
-    text: "Perangkat pada gambar digunakan sebagai sumber tegangan DC untuk rangkaian elektronik. Nama perangkat tersebut adalah...",
-    image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Power supply",
-      "Kompresor",
-      "Generator angin",
-      "Sensor proximity",
-      "Kontaktor"
-    ],
-    answer_index: 0
-  },
+  // ==========================================
+  // GRAFIK DAN KOORDINAT
+  // ==========================================
 
-  // 37
   {
-    text: "Apa tujuan penggunaan emergency stop pada mesin industri?",
-    image: null,
-    options: [
-      "Mempercepat putaran mesin",
-      "Menghentikan mesin dalam kondisi darurat",
-      "Menaikkan tegangan motor",
-      "Mengatur suhu ruangan",
-      "Mengaktifkan mode otomatis"
-    ],
+    text: "Perhatikan gambar berikut. Berapakah gradien garis tersebut?",
+    image: mathImage([
+      "A (1, 2)",
+      "B (3, 6)",
+      "m = (y₂ - y₁) / (x₂ - x₁)"
+    ], { fontSize: 38 }),
+    options: ["1", "2", "3", "4", "5"],
     answer_index: 1
   },
 
-  // 38
   {
-    text: "Gambar berikut memperlihatkan sistem konveyor. Fungsi utama konveyor di lingkungan industri adalah...",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Mengangkut barang dari satu titik ke titik lain",
-      "Mengukur kelembapan udara",
-      "Menyimpan program komputer",
-      "Mengubah tegangan AC menjadi DC",
-      "Menghasilkan udara bertekanan"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Jika x = 3, berapakah nilai y?",
+    image: mathImage(["y = 2x + 1", "x = 3"], { fontSize: 48 }),
+    options: ["5", "6", "7", "8", "9"],
+    answer_index: 2
   },
 
-  // 39
   {
-    text: "Jika sebuah resistor memiliki kode warna gelang pertama merah dan gelang kedua ungu, dua angka pertama nilainya adalah...",
-    image: null,
-    options: [
-      "17",
-      "27",
-      "37",
-      "47",
-      "57"
-    ],
+    text: "Perhatikan gambar berikut. Tentukan nilai x dan y!",
+    image: mathImage(["x + y = 10", "x - y = 2"], { fontSize: 48 }),
+    options: ["x = 5, y = 5", "x = 6, y = 4", "x = 7, y = 3", "x = 8, y = 2", "x = 9, y = 1"],
     answer_index: 1
   },
 
-  // 40
   {
-    text: "Gambar berikut menunjukkan sebuah alat untuk mengukur intensitas cahaya. Alat tersebut disebut...",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-    options: [
-      "Lux meter",
-      "Amperemeter",
-      "Manometer",
-      "Tachometer",
-      "Ohmmeter"
-    ],
-    answer_index: 0
+    text: "Perhatikan gambar berikut. Berapakah jarak kedua titik tersebut?",
+    image: mathImage(["A (0, 0)", "B (3, 4)", "d = ?"], { fontSize: 48 }),
+    options: ["3", "4", "5", "6", "7"],
+    answer_index: 2
+  },
+
+  // ==========================================
+  // BARIS DAN DERET
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan suku ke-10!",
+    image: mathImage(["4, 7, 10, 13, ...", "U₁₀ = ?"], { fontSize: 48 }),
+    options: ["28", "31", "34", "37", "40"],
+    answer_index: 1
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah suku ke-6?",
+    image: mathImage(["3, 6, 12, 24, ...", "U₆ = ?"], { fontSize: 48 }),
+    options: ["48", "72", "96", "120", "144"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah jumlah 5 suku pertama?",
+    image: mathImage(["2 + 4 + 6 + 8 + 10 = ?"]),
+    options: ["25", "28", "30", "32", "35"],
+    answer_index: 2
+  },
+
+  // ==========================================
+  // STATISTIKA DAN PELUANG
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan nilai rata-ratanya!",
+    image: mathImage(["4, 6, 8, 10, 12", "Mean = ?"], { fontSize: 48 }),
+    options: ["6", "7", "8", "9", "10"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan nilai mediannya!",
+    image: mathImage(["3, 7, 8, 10, 12"]),
+    options: ["7", "8", "9", "10", "12"],
+    answer_index: 1
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah peluang mengambil bola merah?",
+    image: mathImage(["🔴 🔴 🔴   🔵 🔵 🔵 🔵 🔵", "P(merah) = ?"], { fontSize: 48 }),
+    options: ["1/8", "2/8", "3/8", "4/8", "5/8"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah nilai 25% dari 80?",
+    image: mathImage(["25% × 80 = ?"]),
+    options: ["10", "15", "20", "25", "30"],
+    answer_index: 2
+  },
+
+  // ==========================================
+  // PERBANDINGAN DAN APLIKASI
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan nilai bagian pertama!",
+    image: mathImage(["2 : 3", "Total = 25"], { fontSize: 48 }),
+    options: ["8", "10", "12", "15", "18"],
+    answer_index: 1
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah jarak sebenarnya?",
+    image: mathImage(["Skala 1 : 100.000", "Jarak peta = 3 cm"], { fontSize: 48 }),
+    options: ["1 km", "2 km", "3 km", "4 km", "5 km"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah kecepatan rata-ratanya?",
+    image: mathImage(["Jarak = 120 km", "Waktu = 2 jam"], { fontSize: 48 }),
+    options: ["40 km/jam", "50 km/jam", "60 km/jam", "70 km/jam", "80 km/jam"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah harga setelah diskon?",
+    image: mathImage(["Harga = Rp150.000", "Diskon = 20%"], { fontSize: 42 }),
+    options: ["Rp100.000", "Rp110.000", "Rp120.000", "Rp125.000", "Rp130.000"],
+    answer_index: 2
+  },
+
+  // ==========================================
+  // TRIGONOMETRI DAN FUNGSI
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah nilai tan 45°?",
+    image: mathImage(["tan 45° = ?"]),
+    options: ["0", "1/2", "1", "√2", "√3"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Hitung nilai f(4)!",
+    image: mathImage(["f(x) = x² - 2x", "f(4) = ?"], { fontSize: 48 }),
+    options: ["4", "6", "8", "10", "12"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah nilai logaritmanya?",
+    image: mathImage(["log₂ 32 = ?"]),
+    options: ["3", "4", "5", "6", "8"],
+    answer_index: 2
+  },
+
+  // ==========================================
+  // MATEMATIKA LANJUTAN
+  // ==========================================
+
+  {
+    text: "Perhatikan gambar berikut. Tentukan determinan matriks tersebut!",
+    image: mathImage([
+      "A =",
+      "┌ 2   1 ┐",
+      "└ 3   4 ┘"
+    ], { fontSize: 48 }),
+    options: ["3", "4", "5", "6", "8"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah panjang vektor tersebut?",
+    image: mathImage(["v = (3, 4)", "|v| = ?"], { fontSize: 48 }),
+    options: ["3", "4", "5", "6", "7"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah hasil kombinasi tersebut?",
+    image: mathImage(["C(5, 2) = 5! / (2! × 3!)"]),
+    options: ["5", "8", "10", "12", "15"],
+    answer_index: 2
+  },
+
+  {
+    text: "Perhatikan gambar berikut. Berapakah hasil dari 4!?",
+    image: mathImage(["4! = 4 × 3 × 2 × 1"]),
+    options: ["12", "16", "20", "24", "32"],
+    answer_index: 3
   }
+
 ];
