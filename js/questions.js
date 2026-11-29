@@ -1,382 +1,483 @@
 
-// ==========================================
-// 67QUESTION - MATHEMATICS QUESTION BANK
-// 40 soal matematika berbasis gambar
-// ==========================================
-
-// Membuat gambar SVG langsung di dalam JavaScript.
-// Tidak membutuhkan file gambar lokal atau URL eksternal.
-function mathImage(lines, options = {}) {
-  const width = 800;
-  const height = 300;
-
-  const fontSize = options.fontSize || 48;
-  const startY = lines.length === 1
-    ? 165
-    : 105;
-
-  const lineHeight = options.lineHeight || 65;
-
-  const content = lines.map((line, index) => {
-    return `
-      <text
-        x="400"
-        y="${startY + index * lineHeight}"
-        text-anchor="middle"
-        dominant-baseline="middle"
-        font-family="Arial, sans-serif"
-        font-size="${fontSize}"
-        font-weight="600"
-        fill="#172033"
-      >${line}</text>
-    `;
-  }).join("");
-
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg"
-         width="${width}"
-         height="${height}"
-         viewBox="0 0 ${width} ${height}">
-      <rect width="800" height="300" rx="20" fill="#ffffff"/>
-      <rect x="12" y="12" width="776" height="276"
-            rx="14" fill="none" stroke="#dce3ed" stroke-width="3"/>
-      ${content}
-    </svg>
-  `;
-
-  return "data:image/svg+xml;charset=utf-8," +
-    encodeURIComponent(svg);
-}
-
 const QUESTIONS = [
-
-  // ==========================================
-  // ALJABAR
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai x!",
-    image: mathImage(["3x + 7 = 22"]),
-    options: ["3", "4", "5", "6", "7"],
-    answer_index: 2
+    "text": "Turunan pertama dari f(x) = x³ − 3x² + 2 adalah...",
+    "image": null,
+    "options": [
+      "3x² − 6x",
+      "3x² − 3x",
+      "x² − 6x",
+      "3x² − 6x + 2",
+      "3x − 6"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah nilai x?",
-    image: mathImage(["2(x - 3) = 14"]),
-    options: ["7", "8", "9", "10", "11"],
-    answer_index: 3
+    "text": "Nilai dari sin 30° adalah...",
+    "image": null,
+    "options": [
+      "½√3",
+      "1",
+      "½",
+      "½√2",
+      "0"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan hasilnya!",
-    image: mathImage(["(2x + 3) + (x - 5) = 16"]),
-    options: ["4", "5", "6", "7", "8"],
-    answer_index: 2
+    "text": "Suku ke-10 dari barisan aritmetika 3, 7, 11, 15, ... adalah...",
+    "image": null,
+    "options": [
+      "37",
+      "39",
+      "41",
+      "43",
+      "47"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasil dari x?",
-    image: mathImage(["x² - 5x + 6 = 0"]),
-    options: ["1 dan 6", "2 dan 3", "3 dan 4", "1 dan 5", "2 dan 4"],
-    answer_index: 1
+    "text": "Jumlah 5 suku pertama deret geometri 2 + 4 + 8 + ... adalah...",
+    "image": null,
+    "options": [
+      "30",
+      "48",
+      "54",
+      "62",
+      "64"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai x!",
-    image: mathImage(["|x - 4| = 3"]),
-    options: ["1 dan 7", "2 dan 6", "3 dan 5", "4 dan 7", "1 dan 5"],
-    answer_index: 0
+    "text": "Nilai dari log 2 + log 5 adalah...",
+    "image": null,
+    "options": [
+      "0",
+      "2",
+      "log 7",
+      "10",
+      "1"
+    ],
+    "answer_index": 4
   },
-
-  // ==========================================
-  // GEOMETRI
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Berapakah besar sudut x?",
-    image: mathImage(["50°  +  60°  +  x  =  180°"]),
-    options: ["50°", "60°", "70°", "80°", "90°"],
-    answer_index: 2
+    "text": "Sebuah dadu dilempar satu kali. Peluang munculnya mata dadu genap adalah...",
+    "image": null,
+    "options": [
+      "1/6",
+      "1/3",
+      "1/2",
+      "2/3",
+      "5/6"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah luas bangun tersebut?",
-    image: mathImage([
-      "       12 cm",
-      "  ┌────────────┐",
-      "5 cm          │",
-      "  └────────────┘"
-    ], { fontSize: 36, lineHeight: 55 }),
-    options: ["50 cm²", "55 cm²", "60 cm²", "65 cm²", "70 cm²"],
-    answer_index: 2
+    "text": "Nilai dari lim<sub>x→2</sub> (x² − 4)/(x − 2) adalah...",
+    "image": null,
+    "options": [
+      "4",
+      "0",
+      "2",
+      "8",
+      "Tak terhingga"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah keliling persegi tersebut?",
-    image: mathImage(["s = 7 cm", "K = 4 × s"], { fontSize: 48 }),
-    options: ["21 cm", "24 cm", "28 cm", "32 cm", "35 cm"],
-    answer_index: 2
+    "text": "Rumus Hukum II Newton yang benar adalah...",
+    "image": null,
+    "options": [
+      "F = m / a",
+      "F = m × a",
+      "F = m + a",
+      "F = a / m",
+      "F = m × v"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan keliling lingkaran!",
-    image: mathImage(["r = 7 cm", "π = 22/7", "K = 2 × π × r"], { fontSize: 42 }),
-    options: ["22 cm", "33 cm", "44 cm", "55 cm", "66 cm"],
-    answer_index: 2
+    "text": "Sebuah benda bermassa 2 kg bergerak dengan kecepatan 3 m/s. Energi kinetik benda tersebut adalah...",
+    "image": null,
+    "options": [
+      "3 J",
+      "6 J",
+      "9 J",
+      "12 J",
+      "18 J"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah luas lingkaran?",
-    image: mathImage(["r = 7 cm", "π = 22/7", "L = π × r²"], { fontSize: 42 }),
-    options: ["144 cm²", "154 cm²", "164 cm²", "174 cm²", "184 cm²"],
-    answer_index: 1
+    "text": "Satuan SI untuk besaran usaha atau energi adalah...",
+    "image": null,
+    "options": [
+      "Newton",
+      "Watt",
+      "Pascal",
+      "Joule",
+      "Hertz"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah panjang sisi miring segitiga?",
-    image: mathImage(["a = 6 cm", "b = 8 cm", "c = ?"], { fontSize: 48 }),
-    options: ["8 cm", "9 cm", "10 cm", "11 cm", "12 cm"],
-    answer_index: 2
+    "text": "Sebuah mobil mulai bergerak dari keadaan diam dengan percepatan tetap 2 m/s². Kecepatan mobil setelah 5 sekon adalah...",
+    "image": null,
+    "options": [
+      "2 m/s",
+      "5 m/s",
+      "7 m/s",
+      "12 m/s",
+      "10 m/s"
+    ],
+    "answer_index": 4
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah volume kubus?",
-    image: mathImage(["s = 4 cm", "V = s³"], { fontSize: 48 }),
-    options: ["16 cm³", "32 cm³", "48 cm³", "64 cm³", "80 cm³"],
-    answer_index: 3
+    "text": "Rumus tekanan hidrostatis pada kedalaman h dalam fluida dengan massa jenis ρ adalah...",
+    "image": null,
+    "options": [
+      "P = ρ × g × h",
+      "P = ρ × g / h",
+      "P = ρ / (g × h)",
+      "P = g × h / ρ",
+      "P = ρ + g + h"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah volume balok?",
-    image: mathImage(["p = 8 cm", "l = 4 cm", "t = 3 cm"], { fontSize: 42 }),
-    options: ["72 cm³", "84 cm³", "96 cm³", "108 cm³", "120 cm³"],
-    answer_index: 2
+    "text": "Rumus kimia untuk asam sulfat adalah...",
+    "image": null,
+    "options": [
+      "HCl",
+      "H<sub>2</sub>SO<sub>4</sub>",
+      "HNO<sub>3</sub>",
+      "H<sub>3</sub>PO<sub>4</sub>",
+      "CH<sub>3</sub>COOH"
+    ],
+    "answer_index": 1
   },
-
-  // ==========================================
-  // PECAHAN DAN BILANGAN
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasil operasi pecahan tersebut?",
-    image: mathImage(["3/4  +  1/8  =  ?"]),
-    options: ["5/8", "6/8", "7/8", "8/8", "9/8"],
-    answer_index: 2
+    "text": "Larutan netral pada suhu 25 °C memiliki nilai pH sebesar...",
+    "image": null,
+    "options": [
+      "0",
+      "5",
+      "7",
+      "9",
+      "14"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan hasilnya!",
-    image: mathImage(["5/6  -  1/3  =  ?"]),
-    options: ["1/6", "1/3", "1/2", "2/3", "5/6"],
-    answer_index: 2
+    "text": "Ikatan kimia yang terbentuk pada senyawa NaCl (garam dapur) adalah ikatan...",
+    "image": null,
+    "options": [
+      "Kovalen polar",
+      "Ion",
+      "Kovalen nonpolar",
+      "Logam",
+      "Hidrogen"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasilnya?",
-    image: mathImage(["2³  ×  2²  =  ?"]),
-    options: ["16", "24", "32", "48", "64"],
-    answer_index: 2
+    "text": "Massa molekul relatif (Mr) H<sub>2</sub>O jika Ar H = 1 dan Ar O = 16 adalah...",
+    "image": null,
+    "options": [
+      "16",
+      "17",
+      "20",
+      "18",
+      "34"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai akar tersebut!",
-    image: mathImage(["√225 = ?"]),
-    options: ["12", "13", "14", "15", "16"],
-    answer_index: 3
+    "text": "Organel sel yang berfungsi menghasilkan energi (ATP) melalui respirasi seluler adalah...",
+    "image": null,
+    "options": [
+      "Ribosom",
+      "Lisosom",
+      "Badan Golgi",
+      "Kloroplas",
+      "Mitokondria"
+    ],
+    "answer_index": 4
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasilnya?",
-    image: mathImage(["(18 + 12) ÷ 5 × 3"]),
-    options: ["12", "15", "18", "20", "24"],
-    answer_index: 2
+    "text": "Sel darah merah (eritrosit) berfungsi untuk...",
+    "image": null,
+    "options": [
+      "Melawan kuman penyakit",
+      "Membekukan darah",
+      "Mengangkut oksigen",
+      "Menghasilkan antibodi",
+      "Mengangkut hormon"
+    ],
+    "answer_index": 2
   },
-
-  // ==========================================
-  // GRAFIK DAN KOORDINAT
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Berapakah gradien garis tersebut?",
-    image: mathImage([
-      "A (1, 2)",
-      "B (3, 6)",
-      "m = (y₂ - y₁) / (x₂ - x₁)"
-    ], { fontSize: 38 }),
-    options: ["1", "2", "3", "4", "5"],
-    answer_index: 1
+    "text": "Enzim amilase pada air liur berfungsi mengubah...",
+    "image": null,
+    "options": [
+      "Amilum menjadi maltosa",
+      "Protein menjadi asam amino",
+      "Lemak menjadi asam lemak",
+      "Sukrosa menjadi fruktosa",
+      "Maltosa menjadi glukosa"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Jika x = 3, berapakah nilai y?",
-    image: mathImage(["y = 2x + 1", "x = 3"], { fontSize: 48 }),
-    options: ["5", "6", "7", "8", "9"],
-    answer_index: 2
+    "text": "Tokoh yang dijuluki sebagai Bapak Genetika berkat percobaannya pada tanaman kacang ercis adalah...",
+    "image": null,
+    "options": [
+      "Charles Darwin",
+      "Louis Pasteur",
+      "Robert Hooke",
+      "Gregor Mendel",
+      "Carolus Linnaeus"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai x dan y!",
-    image: mathImage(["x + y = 10", "x - y = 2"], { fontSize: 48 }),
-    options: ["x = 5, y = 5", "x = 6, y = 4", "x = 7, y = 3", "x = 8, y = 2", "x = 9, y = 1"],
-    answer_index: 1
+    "text": "Organ yang menghasilkan hormon insulin untuk mengatur kadar gula darah adalah...",
+    "image": null,
+    "options": [
+      "Hati",
+      "Pankreas",
+      "Lambung",
+      "Ginjal",
+      "Limpa"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah jarak kedua titik tersebut?",
-    image: mathImage(["A (0, 0)", "B (3, 4)", "d = ?"], { fontSize: 48 }),
-    options: ["3", "4", "5", "6", "7"],
-    answer_index: 2
+    "text": "Perang Diponegoro (Perang Jawa) berlangsung pada tahun...",
+    "image": null,
+    "options": [
+      "1825–1830",
+      "1821–1837",
+      "1808–1811",
+      "1873–1904",
+      "1945–1949"
+    ],
+    "answer_index": 0
   },
-
-  // ==========================================
-  // BARIS DAN DERET
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Tentukan suku ke-10!",
-    image: mathImage(["4, 7, 10, 13, ...", "U₁₀ = ?"], { fontSize: 48 }),
-    options: ["28", "31", "34", "37", "40"],
-    answer_index: 1
+    "text": "Organisasi pergerakan nasional Indonesia yang pertama kali berdiri pada tahun 1908 adalah...",
+    "image": null,
+    "options": [
+      "Sarekat Islam",
+      "Indische Partij",
+      "Budi Utomo",
+      "Taman Siswa",
+      "Muhammadiyah"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah suku ke-6?",
-    image: mathImage(["3, 6, 12, 24, ...", "U₆ = ?"], { fontSize: 48 }),
-    options: ["48", "72", "96", "120", "144"],
-    answer_index: 2
+    "text": "Sumpah Pemuda diikrarkan pada tanggal...",
+    "image": null,
+    "options": [
+      "20 Mei 1908",
+      "28 Oktober 1928",
+      "17 Agustus 1945",
+      "10 November 1945",
+      "1 Juni 1945"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah jumlah 5 suku pertama?",
-    image: mathImage(["2 + 4 + 6 + 8 + 10 = ?"]),
-    options: ["25", "28", "30", "32", "35"],
-    answer_index: 2
+    "text": "Sistem Tanam Paksa (Cultuurstelsel) di Hindia Belanda diterapkan oleh Gubernur Jenderal...",
+    "image": null,
+    "options": [
+      "H.W. Daendels",
+      "Thomas Stamford Raffles",
+      "J.P. Coen",
+      "Johannes van den Bosch",
+      "J.B. van Heutsz"
+    ],
+    "answer_index": 3
   },
-
-  // ==========================================
-  // STATISTIKA DAN PELUANG
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai rata-ratanya!",
-    image: mathImage(["4, 6, 8, 10, 12", "Mean = ?"], { fontSize: 48 }),
-    options: ["6", "7", "8", "9", "10"],
-    answer_index: 2
+    "text": "Lapisan atmosfer tempat terjadinya peristiwa cuaca seperti hujan, angin, dan awan adalah...",
+    "image": null,
+    "options": [
+      "Stratosfer",
+      "Mesosfer",
+      "Termosfer",
+      "Eksosfer",
+      "Troposfer"
+    ],
+    "answer_index": 4
   },
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai mediannya!",
-    image: mathImage(["3, 7, 8, 10, 12"]),
-    options: ["7", "8", "9", "10", "12"],
-    answer_index: 1
+    "text": "Wilayah Indonesia berada pada pertemuan tiga lempeng tektonik utama, yaitu...",
+    "image": null,
+    "options": [
+      "Eurasia, Pasifik, dan Indo-Australia",
+      "Eurasia, Afrika, dan Pasifik",
+      "Amerika, Pasifik, dan Eurasia",
+      "Antartika, Eurasia, dan Pasifik",
+      "Afrika, Indo-Australia, dan Eurasia"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah peluang mengambil bola merah?",
-    image: mathImage(["🔴 🔴 🔴   🔵 🔵 🔵 🔵 🔵", "P(merah) = ?"], { fontSize: 48 }),
-    options: ["1/8", "2/8", "3/8", "4/8", "5/8"],
-    answer_index: 2
+    "text": "Garis lintang 0° yang membagi bumi menjadi belahan utara dan selatan disebut...",
+    "image": null,
+    "options": [
+      "Meridian Nol",
+      "Khatulistiwa (Ekuator)",
+      "Garis Balik Utara",
+      "Garis Balik Selatan",
+      "Garis Tanggal Internasional"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah nilai 25% dari 80?",
-    image: mathImage(["25% × 80 = ?"]),
-    options: ["10", "15", "20", "25", "30"],
-    answer_index: 2
+    "text": "Menurut hukum permintaan, jika harga suatu barang naik maka jumlah barang yang diminta akan... (ceteris paribus)",
+    "image": null,
+    "options": [
+      "Naik",
+      "Tetap",
+      "Turun",
+      "Tidak terbatas",
+      "Menjadi nol"
+    ],
+    "answer_index": 2
   },
-
-  // ==========================================
-  // PERBANDINGAN DAN APLIKASI
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Tentukan nilai bagian pertama!",
-    image: mathImage(["2 : 3", "Total = 25"], { fontSize: 48 }),
-    options: ["8", "10", "12", "15", "18"],
-    answer_index: 1
+    "text": "Lembaga yang berwenang menerbitkan uang kartal (uang kertas dan logam) di Indonesia adalah...",
+    "image": null,
+    "options": [
+      "OJK",
+      "Kementerian Keuangan",
+      "Bank BRI",
+      "Bank Indonesia",
+      "Bank Mandiri"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah jarak sebenarnya?",
-    image: mathImage(["Skala 1 : 100.000", "Jarak peta = 3 cm"], { fontSize: 48 }),
-    options: ["1 km", "2 km", "3 km", "4 km", "5 km"],
-    answer_index: 2
+    "text": "Kepanjangan dari PDB dalam ilmu ekonomi adalah...",
+    "image": null,
+    "options": [
+      "Produk Domestik Bruto",
+      "Pendapatan Devisa Bruto",
+      "Pajak Daerah Bersih",
+      "Produk Dalam Barang",
+      "Pendapatan Domestik Bersih"
+    ],
+    "answer_index": 0
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah kecepatan rata-ratanya?",
-    image: mathImage(["Jarak = 120 km", "Waktu = 2 jam"], { fontSize: 48 }),
-    options: ["40 km/jam", "50 km/jam", "60 km/jam", "70 km/jam", "80 km/jam"],
-    answer_index: 2
+    "text": "Proses seseorang mempelajari norma, nilai, dan peran sosial agar dapat hidup di tengah masyarakat disebut...",
+    "image": null,
+    "options": [
+      "Stratifikasi sosial",
+      "Akulturasi",
+      "Difusi",
+      "Mobilitas sosial",
+      "Sosialisasi"
+    ],
+    "answer_index": 4
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah harga setelah diskon?",
-    image: mathImage(["Harga = Rp150.000", "Diskon = 20%"], { fontSize: 42 }),
-    options: ["Rp100.000", "Rp110.000", "Rp120.000", "Rp125.000", "Rp130.000"],
-    answer_index: 2
+    "text": "Seorang buruh pabrik yang kemudian diangkat menjadi manajer mengalami...",
+    "image": null,
+    "options": [
+      "Mobilitas horizontal",
+      "Mobilitas vertikal naik",
+      "Mobilitas vertikal turun",
+      "Akulturasi",
+      "Asimilasi"
+    ],
+    "answer_index": 1
   },
-
-  // ==========================================
-  // TRIGONOMETRI DAN FUNGSI
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Berapakah nilai tan 45°?",
-    image: mathImage(["tan 45° = ?"]),
-    options: ["0", "1/2", "1", "√2", "√3"],
-    answer_index: 2
+    "text": "Teks yang berisi ajakan atau bujukan agar pembaca melakukan sesuatu sesuai keinginan penulis disebut teks...",
+    "image": null,
+    "options": [
+      "Deskripsi",
+      "Persuasi",
+      "Narasi",
+      "Eksposisi",
+      "Prosedur"
+    ],
+    "answer_index": 1
   },
-
   {
-    text: "Perhatikan gambar berikut. Hitung nilai f(4)!",
-    image: mathImage(["f(x) = x² - 2x", "f(4) = ?"], { fontSize: 48 }),
-    options: ["4", "6", "8", "10", "12"],
-    answer_index: 2
+    "text": "Kalimat &quot;Ia bertarung bagaikan singa di medan perang&quot; menggunakan majas...",
+    "image": null,
+    "options": [
+      "Metafora",
+      "Hiperbola",
+      "Personifikasi",
+      "Simile (perumpamaan)",
+      "Ironi"
+    ],
+    "answer_index": 3
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah nilai logaritmanya?",
-    image: mathImage(["log₂ 32 = ?"]),
-    options: ["3", "4", "5", "6", "8"],
-    answer_index: 2
+    "text": "Kalimat yang berisi perintah, larangan, atau permintaan disebut kalimat...",
+    "image": null,
+    "options": [
+      "Deklaratif",
+      "Interogatif",
+      "Imperatif",
+      "Eksklamatif",
+      "Majemuk"
+    ],
+    "answer_index": 2
   },
-
-  // ==========================================
-  // MATEMATIKA LANJUTAN
-  // ==========================================
-
   {
-    text: "Perhatikan gambar berikut. Tentukan determinan matriks tersebut!",
-    image: mathImage([
-      "A =",
-      "┌ 2   1 ┐",
-      "└ 3   4 ┘"
-    ], { fontSize: 48 }),
-    options: ["3", "4", "5", "6", "8"],
-    answer_index: 2
+    "text": "Choose the correct answer: She ____ to school every day.",
+    "image": null,
+    "options": [
+      "go",
+      "going",
+      "gone",
+      "went",
+      "goes"
+    ],
+    "answer_index": 4
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah panjang vektor tersebut?",
-    image: mathImage(["v = (3, 4)", "|v| = ?"], { fontSize: 48 }),
-    options: ["3", "4", "5", "6", "7"],
-    answer_index: 2
+    "text": "Choose the correct answer: If I ____ rich, I would travel around the world.",
+    "image": null,
+    "options": [
+      "am",
+      "was",
+      "were",
+      "will be",
+      "have been"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasil kombinasi tersebut?",
-    image: mathImage(["C(5, 2) = 5! / (2! × 3!)"]),
-    options: ["5", "8", "10", "12", "15"],
-    answer_index: 2
+    "text": "Ketentuan bahwa &quot;Negara Indonesia adalah negara hukum&quot; tercantum dalam UUD 1945...",
+    "image": null,
+    "options": [
+      "Pasal 1 ayat (1)",
+      "Pasal 1 ayat (2)",
+      "Pasal 1 ayat (3)",
+      "Pasal 27 ayat (1)",
+      "Pasal 33 ayat (1)"
+    ],
+    "answer_index": 2
   },
-
   {
-    text: "Perhatikan gambar berikut. Berapakah hasil dari 4!?",
-    image: mathImage(["4! = 4 × 3 × 2 × 1"]),
-    options: ["12", "16", "20", "24", "32"],
-    answer_index: 3
+    "text": "Bilangan biner 1010 jika dikonversi ke bilangan desimal bernilai...",
+    "image": null,
+    "options": [
+      "8",
+      "10",
+      "12",
+      "14",
+      "16"
+    ],
+    "answer_index": 1
   }
-
 ];
